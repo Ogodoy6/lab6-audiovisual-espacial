@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 6 – Audiovisual Espacial | ESIF001 Multimídia</title>
+<style>
+  :root{--ink:#1d2430;--mute:#5b6575;--line:#dfe3ea;--bg:#fbfbfa;--card:#fff;--acc:#0b6e4f;--acc2:#c0392b;--soft:#eef5f1}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{background:#10261d;color:#f2f6f4;padding:56px 24px 40px}
+  header .wrap{max-width:960px;margin:auto}
+  header .kicker{letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:#9cc9b5}
+  header h1{font-size:40px;line-height:1.15;margin:.3em 0 .2em;font-weight:700}
+  header p{margin:.2em 0;color:#cfe0d8}
+  nav{position:sticky;top:0;background:rgba(251,251,250,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:5}
+  nav .wrap{max-width:960px;margin:auto;padding:10px 24px;display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+  nav a{color:var(--mute);text-decoration:none}nav a:hover{color:var(--acc)}
+  main{max-width:960px;margin:auto;padding:8px 24px 80px}
+  h2{font-size:28px;margin:64px 0 8px;padding-top:8px;border-top:3px solid var(--ink)}
+  h3{font-size:19px;margin:34px 0 6px}
+  .lead{font-size:18px;color:#323b49}
+  table{border-collapse:collapse;width:100%;margin:14px 0 6px;font-size:14.5px;background:var(--card)}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#f1f3f6;font-weight:600}
+  td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  figure{margin:20px 0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px}
+  figure img{width:100%;display:block}
+  figcaption{font-size:13.5px;color:var(--mute);margin-top:8px}
+  .players{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:14px 0}
+  .player{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
+  .player b{display:block;font-size:14.5px}.player span{display:block;font-size:13px;color:var(--mute);margin-bottom:8px}
+  audio{width:100%}
+  .note{background:var(--soft);border-left:4px solid var(--acc);padding:12px 16px;border-radius:4px;margin:16px 0;font-size:15px}
+  .warn{background:#fdf2ef;border-left-color:var(--acc2)}
+  .scene{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin:18px 0}
+  .scene video{width:100%;border-radius:4px;background:#000;display:block}
+  .rot{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+  .rot button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
+  .rot button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+  .rotinfo{font-size:14px;color:var(--mute);min-height:2.6em}
+  code{background:#eef0f3;padding:1px 5px;border-radius:3px;font-size:.92em}
+  ol li,ul li{margin:.25em 0}
+  footer{max-width:960px;margin:auto;padding:24px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+  @media(max-width:600px){header h1{font-size:30px}h2{font-size:24px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="kicker">UFABC · ESIF001 – Multimídia · Profs. Celso e Minami · Turma noturno</div>
+  <h1>Lab 6 – Audiovisual Espacial</h1>
+  <p>Captação estéreo XY e First-Order Ambisonics (FOA), renderização binaural com rotação do ponto de escuta e análise da coerência entre áudio e imagem.</p>
+  <p>Novembro de 2026</p>
+</div></header>
+<nav><div class="wrap">
+  <a href="#grupo">Integrantes</a><a href="#resumo">Resumo</a><a href="#setup1">Setup 1 · XY</a><a href="#foa">Setups 3+4 · FOA</a><a href="#surround">Setups 2+5 · 5.1</a><a href="#discussao">Discussão</a><a href="#metodo">Método e arquivos</a>
+</div></nav>
+<main>
+
+<section id="grupo">
+<h2>Integrantes</h2>
+<table style="max-width:560px">
+<tr><th>Integrante</th><th>RA</th></tr>
+<tr><td>Samuel Batista da Silva</td><td class="n">11202421123</td></tr>
+<tr><td>Guilherme Godoy de Genaro</td><td class="n">11202322275</td></tr>
+<tr><td>Giovanna Seminatti Olmos</td><td class="n">11202322274</td></tr>
+<tr><td>Murilo Fukushima Rodrigues</td><td class="n">11202420717</td></tr>
+<tr><td>Samuel Carvalho Tiburcio</td><td class="n">11202420376</td></tr>
+<tr><td>Rodrigo Bomfim Carvalho de Almeida</td><td class="n">11202230253</td></tr>
+</table>
+</section>
+
+<section id="resumo">
+<h2>Resumo</h2>
+<p class="lead">O grupo gravou duas das três estações do roteiro: uma mesa-redonda com par estéreo XY (Setup 1) e duas tomadas FOA com o Zoom H3-VR (Setup 3), uma com falas predominantemente masculinas e outra predominantemente femininas. A estação surround 5.1 (Setup 2) foi montada e filmada, mas o equipamento de áudio quebrou e nenhuma pista foi gravada. Por isso essa estação aparece só com o vídeo, sem renderizações. Na pós-produção, geramos as versões XY original, mono e com largura reduzida por Mid/Side. Para cada tomada FOA, sincronizamos o áudio com o vídeo, medimos de onde vem a energia sonora e renderizamos quatro versões binaurais, com o campo girado em 0°, 90°, 180° e 270°.</p>
+<table>
+<tr><th>Estação</th><th>Situação</th><th>Produtos nesta página</th></tr>
+<tr><td>Setup 1 – XY</td><td>Gravado (3 min 08 s)</td><td>XY original, mono, Mid/Side 50 %, XY com ganho equilibrado; análise de nível por trecho</td></tr>
+<tr><td>Setups 3+4 – FOA</td><td>Gravado: 2 tomadas (masc. 76 s, fem. 81 s)</td><td>AmbiX original, vídeo sincronizado, 4 binaurais por tomada, mapas de direção de chegada</td></tr>
+<tr><td>Setups 2+5 – Surround 5.1</td><td>Somente vídeo (2 min 05 s); áudio não gravado, por falha do equipamento</td><td>Vídeo da estação e descrição do arranjo</td></tr>
+</table>
+</section>
+
+<section id="setup1">
+<h2>Setup 1 · Mesa-redonda em estéreo XY</h2>
+<h3>Montagem e registro</h3>
+<p>Três locutores sentados em arco, de frente para um par coincidente XY de cardioides com os eixos a 90°. L1, o moderador, ficou no centro; L2 (solução A) à esquerda; e L3 (solução B) à direita. O tema foi uma mesa-redonda sobre duas soluções para um problema de engenharia, seguindo o storyboard de 3 minutos.</p>
+<table>
+<tr><th>Parâmetro</th><th>Valor medido no arquivo</th><th>Referência do roteiro</th></tr>
+<tr><td>Duração</td><td class="n">3 min 07,6 s</td><td>3 min</td></tr>
+<tr><td>Arquivo entregue</td><td>MP3 320 kbps, 44,1 kHz, estéreo</td><td>WAV PCM 48 kHz / 24 bits</td></tr>
+<tr><td>Pico L / R</td><td class="n">−4,3 / −8,9 dBFS</td><td>picos entre −18 e −12 dBFS</td></tr>
+<tr><td>Correlação L–R (média)</td><td class="n">0,44</td><td>—</td></tr>
+<tr><td>Perda de nível na soma mono</td><td class="n">−1,5 dB</td><td>—</td></tr>
+</table>
+<div class="note warn">O arquivo de trabalho é um MP3 de 44,1 kHz. Todas as versões abaixo foram convertidas para WAV 48 kHz / 24 bits a partir dele, então herdam a compressão com perdas. Os picos passaram da margem de segurança pedida (−12 dBFS), mas não houve clipping.</div>
+
+<h3>Versões renderizadas</h3>
+<p>Para comparar, ouça com fones, no mesmo volume e no mesmo trecho. Bons pontos de comparação são a passagem de L2 para L3 (por volta de 0:58) e o trecho de falas simultâneas (perto de 1:45).</p>
+<div class="players">
+  <div class="player"><b>XY original</b><span>Canais L/R como gravados</span><audio controls preload="none" src="media/setup1_xy_original.mp3"></audio></div>
+  <div class="player"><b>Mono</b><span>(L+R)/2 nos dois canais</span><audio controls preload="none" src="media/setup1_xy_mono.mp3"></audio></div>
+  <div class="player"><b>Mid/Side, largura 50 %</b><span>S atenuado 6 dB: L = M+0,5S, R = M−0,5S</span><audio controls preload="none" src="media/setup1_xy_ms_largura50.mp3"></audio></div>
+  <div class="player"><b>XY com ganho equilibrado</b><span>Canal L −3,3 dB para centralizar L1 (extra)</span><audio controls preload="none" src="media/setup1_xy_balanceado.mp3"></audio></div>
+</div>
+
+<h3>Localização das vozes</h3>
+<figure><img src="fig/setup1_ild.png" alt="Diferença de nível L−R ao longo do tempo, com três agrupamentos: L2 por volta de +9 dB, L1 por volta de +3 dB e L3 por volta de −1 dB">
+<figcaption>Diferença de nível entre canais (L−R) em janelas de 0,5 s com voz. Num par XY coincidente, essa diferença é a principal pista de localização: valores positivos puxam a imagem para a esquerda. As linhas tracejadas marcam os três agrupamentos encontrados, um por locutor.</figcaption></figure>
+<p>Como o XY é coincidente, não há diferença de tempo entre os canais, e a posição de cada voz fica codificada só pela diferença de nível. Isso permitiu achar os locutores direto no sinal:</p>
+<table>
+<tr><th>Trecho identificado</th><th>Tempo</th><th>L−R</th><th>Correlação</th><th>Side/Mid</th></tr>
+<tr><td>L1 (centro): abertura</td><td>0:00–0:23</td><td class="n">+3,7 dB</td><td class="n">0,37</td><td class="n">−3,0 dB</td></tr>
+<tr><td>L2 (esquerda): solução A</td><td>0:23–0:58</td><td class="n">+7,8 dB</td><td class="n">0,15</td><td class="n">−0,9 dB</td></tr>
+<tr><td>L1: transição</td><td>0:58–1:04</td><td class="n">+4,3 dB</td><td class="n">0,36</td><td class="n">−2,9 dB</td></tr>
+<tr><td>L3 (direita) + diálogo e falas simultâneas</td><td>1:04–2:16</td><td class="n">−0,9 dB</td><td class="n">0,69</td><td class="n">−7,4 dB</td></tr>
+<tr><td>Síntese e conclusão (L1)</td><td>2:16–3:08</td><td class="n">+2,6 dB</td><td class="n">0,58</td><td class="n">−5,4 dB</td></tr>
+</table>
+<ul>
+<li><b>A imagem está deslocada para a esquerda.</b> O moderador, que estava no centro, aparece com +3,3 dB no canal L. O pico do L também é 4,6 dB maior que o do R. Tudo indica um desequilíbrio de ganho entre os dois pré-amplificadores, ou o par levemente girado para a esquerda.</li>
+<li><b>Em relação a L1, as posições ficaram assimétricas.</b> L2 ficou +5,6 dB à esquerda de L1, mas L3 só −4,0 dB à direita. L2 soa bem lateral, enquanto L3 fica perto do centro, o que estreita o lado direito do palco sonoro. Na versão com ganho equilibrado, L1 volta ao centro e as três vozes ficam mais simétricas.</li>
+<li><b>O tempo real da tomada não seguiu o storyboard.</b> L2 falou por cerca de 35 s em vez de 25 s. O trecho de L3 e o diálogo ocuparam 1:04–2:16, e a tomada durou 3:08. Nesse trecho, a correlação alta (0,69) e o Side baixo (−7,4 dB) mostram uma imagem mais estreita e central do que no trecho de L2.</li>
+</ul>
+
+<h3>Inteligibilidade, naturalidade, largura e compatibilidade mono</h3>
+<ul>
+<li><b>Compatibilidade mono:</b> é muito boa, como se espera de um par coincidente. Como não há atraso entre as cápsulas, a soma mono não gera filtragem em pente. A perda média de nível é de só 1,5 dB, porque L2 está quase toda num canal só.</li>
+<li><b>Versão mono:</b> as três vozes se juntam no centro. Nos trechos de uma voz por vez, a inteligibilidade continua boa. Nas falas simultâneas, a separação espacial deixa de existir e fica mais difícil acompanhar duas pessoas ao mesmo tempo, porque o ouvido não tem mais a diferença de posição para separar as vozes.</li>
+<li><b>Mid/Side com largura de 50 %:</b> com o Side atenuado 6 dB, L2 sai do extremo esquerdo e se aproxima do centro, e o desequilíbrio entre os lados também diminui. A imagem fica mais compacta e "de estúdio", sem perder a ordem esquerda–centro–direita.</li>
+<li><b>Naturalidade:</b> o XY dá uma imagem estável, mas menos espaçosa que técnicas espaçadas, porque o par só capta diferença de nível. A correlação baixa quando L2 fala (0,15) mostra que o canal fora do eixo recebe sobretudo sala, ou seja, reflexões.</li>
+</ul>
+</section>
+
+<section id="foa">
+<h2>Setups 3+4 · First-Order Ambisonics</h2>
+<h3>Arranjo e formato</h3>
+<p>Um Zoom H3-VR ficou no centro, com quatro pessoas em volta, e uma filmadora fixa enquadrou a cena pela posição traseira, voltada para a frente (F). Foram feitas duas tomadas com as mesmas posições, trocando só quem ocupava a direita e a traseira:</p>
+<table>
+<tr><th>Posição (em relação ao H3-VR)</th><th>Azimute</th><th>Tomada masculina</th><th>Tomada feminina</th></tr>
+<tr><td>F – frente (de frente para a câmera)</td><td class="n">0°</td><td>Guilherme</td><td>Guilherme</td></tr>
+<tr><td>D – direita</td><td class="n">−90° (+90° na bússola do roteiro)</td><td>Murilo</td><td>Giovanna</td></tr>
+<tr><td>T – trás (de costas para a câmera)</td><td class="n">180°</td><td>Giovanna</td><td>Murilo</td></tr>
+<tr><td>E – esquerda</td><td class="n">+90° (−90° na bússola do roteiro)</td><td>Kaique</td><td>Kaique</td></tr>
+</table>
+<p>Nos metadados dos arquivos, o formato está correto: <code>Rec Mode=AmbiX</code>, canais <code>W, Y, Z, X</code> (ordem ACN, normalização SN3D), 48 kHz / 24 bits, <code>Mic Position=Upright</code>. Não é A-format nem FuMa. Nesta página usamos a convenção Ambisonics: azimute positivo para a esquerda, anti-horário visto de cima. O roteiro usa a convenção de bússola (D = +90°), então os sinais aparecem invertidos.</p>
+
+<h3>Sincronização</h3>
+<p>Na tomada masculina, o H3-VR começou a gravar <b>1,169 s</b> depois da câmera (arquivos <code>00050.MTS</code> e <code>180109_018.WAV</code>). O atraso foi medido por correlação cruzada entre o áudio-guia da câmera e o canal W, e o vídeo foi cortado a partir desse ponto. A tomada feminina (<code>fmm.mp4</code> e <code>audio_cortado.wav</code>) já chegou alinhada: o resíduo medido é de 6 ms, menor que um quadro de vídeo.</p>
+
+<h3>Direção de chegada da energia (equivalente ao EnergyVisualizer)</h3>
+<figure><img src="fig/foa_fem_doa.png" alt="Mapa azimute por tempo da tomada feminina, com a energia concentrada perto de −80°"><figcaption>Tomada feminina: azimute estimado a cada instante pelo vetor intensidade do FOA, na faixa da voz (200 Hz–4 kHz). À direita, a energia total por direção.</figcaption></figure>
+<figure><img src="fig/foa_masc_doa.png" alt="Mapa azimute por tempo da tomada masculina, com energia perto de −75° e um segundo grupo próximo da frente"><figcaption>Tomada masculina: mesma análise.</figcaption></figure>
+<ul>
+<li><b>Verificação da orientação:</b> nas duas tomadas, a energia principal chega de cerca de <b>−75°, à direita</b>. Na tomada feminina, quem está à direita é Giovanna, a voz predominante; na masculina, é Murilo. Isso confere com o vídeo e confirma que o eixo frontal e o sinal do canal Y estão corretos, sem lados trocados.</li>
+<li>Na tomada masculina aparece um segundo grupo entre −40° e +30°, que corresponde a falas vindas da região frontal.</li>
+<li><b>Limitação observada:</b> quase não chega energia da esquerda (Kaique) nem de trás. Parte disso é o roteiro improvisado, com essas pessoas falando pouco. A outra parte sugere que o microfone não estava equidistante das quatro fontes, ou estava perto da mesa e dos monitores, que refletem som. Parte da energia chega com elevação de +30° a +45°, o que indica o H3-VR abaixo da altura das bocas.</li>
+</ul>
+
+<h3>Rotação virtual do campo e renderização binaural</h3>
+<p>Para cada tomada, o campo FOA foi girado em torno do eixo vertical (yaw) em 0°, 90°, 180° e 270°, no sentido anti-horário: uma fonte em φ passa para φ + θ. Depois, cada versão foi decodificada para binaural, o que equivale à cadeia <i>SceneRotator → BinauralDecoder</i> do IEM Plugin Suite. Ouvir a rotação de 90° equivale a <b>virar a cabeça 90° para a direita</b>, em direção a quem está em D.</p>
+<figure><img src="fig/foa_rotacoes_polar.png" alt="Oito diagramas polares mostrando o lóbulo de energia girando 90° a cada rotação"><figcaption>O lóbulo de energia gira exatamente 90° a cada passo. Na tomada feminina, o pico vai de −78° para +12°, +102° e −168°. Isso confirma o sentido da rotação, e as fontes não se moveram.</figcaption></figure>
+
+<div class="scene" id="sceneFem">
+  <b>Tomada feminina: vídeo fixo + binaural rotacionado</b>
+  <div class="rot" data-scene="fem"></div>
+  <video playsinline controls muted preload="metadata" poster="fig/poster_fem.jpg" src="media/foa_fem_video_binaural0.mp4"></video>
+  <div class="rotinfo"></div>
+</div>
+<div class="scene" id="sceneMasc">
+  <b>Tomada masculina: vídeo fixo + binaural rotacionado</b>
+  <div class="rot" data-scene="masc"></div>
+  <video playsinline controls muted preload="metadata" poster="fig/poster_masc.jpg" src="media/foa_masc_video_binaural0.mp4"></video>
+  <div class="rotinfo"></div>
+</div>
+<p style="font-size:14px;color:var(--mute)">Use fones de ouvido. O vídeo toca sem som próprio, e a versão binaural escolhida toca sincronizada com ele. Dá para trocar a rotação durante a reprodução.</p>
+
+<h3>Análise</h3>
+<table>
+<tr><th>Condição</th><th>Diferença L−R no binaural (fem. / masc.)</th><th>O que se observa</th></tr>
+<tr><td>A – 0°</td><td class="n">−3,9 / −2,9 dB</td><td>A voz predominante (D) é ouvida à direita e aparece à direita no quadro. Áudio e imagem coincidem; Guilherme, em F, soa à frente.</td></tr>
+<tr><td>A – 90°</td><td class="n">+1,5 / +2,3 dB</td><td>Sem mover fontes nem microfone, a voz de D passa para a frente e a de F vai para a esquerda. Equivale a olhar para D.</td></tr>
+<tr><td>A – 180°</td><td class="n">+4,4 / +3,0 dB</td><td>D passa para a esquerda e F para trás. Esquerda e direita aparecem trocadas em relação ao vídeo.</td></tr>
+<tr><td>A – 270°</td><td class="n">−1,8 / −2,6 dB</td><td>D vai para trás, levemente à direita. Em fones sem head-tracking, é aqui que mais aparece confusão entre frente e trás.</td></tr>
+<tr><td>Vídeo fixo + binaural girado</td><td>—</td><td>Só a versão de 0° é coerente com a imagem. Nas outras, a pessoa que fala aparece num lado do quadro e é ouvida em outro, ou atrás. É a <b>divergência entre a orientação sonora e a visual</b> prevista no roteiro.</td></tr>
+</table>
+<p>As diferenças de nível binaurais ficaram em torno de ±4 dB. Uma fonte real a 90° no mesmo HRTF (KEMAR) produz cerca de 12 dB. Essa diferença é a limitação típica do FOA: com só quatro canais, a resolução espacial é baixa, as imagens ficam largas e a localização fica menos precisa que a de uma fonte pontual. Somam-se a isso o HRTF genérico, que não é o de cada ouvinte, e a falta de head-tracking. Por isso, nos fones, as fontes tendem a ser ouvidas "dentro da cabeça" e com confusões entre frente e trás.</p>
+
+<h3>Rotação versus translação</h3>
+<p>A rotação é uma operação exata sobre o sinal FOA: uma matriz aplicada a X e Y muda só a orientação do ouvinte. Distâncias, níveis relativos e a proporção entre som direto e reverberação continuam iguais. A translação, que é mudar de lugar o ponto de escuta, não pode ser obtida de um único ponto de captação em 1ª ordem. Ela altera distâncias, atrasos, níveis e a proporção entre direto e reverberante de cada fonte, e para isso é preciso gravar em outro ponto. Esse era o papel do segundo H3-VR (B), deslocado 1–2 m. O grupo usou só um gravador, então a comparação com translação não foi feita. As duas tomadas mudam as pessoas de lugar, mas não o microfone.</p>
+</section>
+
+<section id="surround">
+<h2>Setups 2+5 · Surround 5.1</h2>
+<p>No vídeo, três participantes estão sentados lado a lado, cada um com um microfone em pedestal voltado para si, e há um microfone vertical no centro da cena. A tomada dura 2 min 05 s, perto dos 120 s previstos no storyboard da estação.</p>
+<div class="scene">
+  <b>Vídeo da estação (sem áudio)</b>
+  <video playsinline controls muted preload="metadata" poster="fig/poster_surround.jpg" src="media/surround_video_sem_audio.mp4"></video>
+</div>
+<p>Pelo roteiro, as pistas isoladas de cada microfone seriam roteadas para um barramento 5.1 (L, C, R, Ls, Rs), com o LFE mudo e o omni usado só como ambiência. Daí sairiam o 5.1 e um downmix estéreo. Sem as pistas, o que esta estação ilustraria fica tratado só conceitualmente, no item (iii) da discussão.</p>
+</section>
+
+<section id="discussao">
+<h2>Discussão final</h2>
+<h3>(i) Localização, movimento e envolvimento</h3>
+<p><b>Localização</b> é a direção percebida de uma fonte num instante: L2 à esquerda no XY, ou Giovanna a −78° no FOA. Ela depende das diferenças de nível e de tempo entre os ouvidos, ou entre os canais. <b>Movimento</b> é a variação contínua dessa direção ao longo do tempo. Seria a fonte móvel do arco posterior no 5.1. No nosso material, o que aparece é um movimento <i>aparente</i> criado pela rotação, sem nenhuma fonte se mover. <b>Envolvimento</b> não tem uma direção só: é a sensação de estar dentro do campo sonoro, dada pela energia que chega de muitas direções (reverberação, várias fontes) e pela correlação baixa entre os ouvidos. Para distinguir os três, pergunte se dá para apontar a fonte, se esse ponto muda com o tempo, e se o som parece vir de todo lado.</p>
+<h3>(ii) Rotação FOA versus translação de captação</h3>
+<p>A rotação muda só a orientação. É exata, sai barata no processamento e pode ser feita depois da gravação, como mostram os mapas polares, em que o lóbulo gira 90° sem deformar. A translação muda a posição de escuta e, com ela, a geometria inteira da cena: distâncias, níveis, atrasos e proporção entre direto e reverberação. Com FOA de um único ponto, ela não pode ser sintetizada de forma fiel e exige um segundo ponto de captação ou modelos de cena (6DoF).</p>
+<h3>(iii) Sinais de microfone versus canais de reprodução 5.1</h3>
+<p>Um sinal de microfone descreve o que um transdutor captou num ponto, com o padrão polar e a orientação dele. Um canal de reprodução é o que vai para uma caixa numa posição padronizada (ITU-R BS.775). Ligar "o microfone L na caixa L" é só um ponto de partida: o vazamento entre cápsulas, as diferenças de tempo e de fase e a geometria do arranjo é que formam a imagem fantasma entre as caixas. Por isso o roteiro pede para ajustar ganhos e atrasos e proíbe mandar o omni para o LFE. O LFE é um canal de efeitos de baixa frequência, não um microfone a mais. O FOA leva isso ao extremo: os canais W, Y, Z e X não correspondem a caixa nenhuma, e um decodificador traduz o campo para qualquer layout, seja binaural, 5.1 ou outro.</p>
+<h3>(iv) Coerência entre áudio e imagem</h3>
+<p>A imagem fixa a referência espacial do espectador. Na versão binaural de 0°, quem fala à direita do quadro é ouvido à direita, e a cena é coerente. Com o campo girado e o vídeo parado, aparece o conflito: vemos Giovanna à direita e a ouvimos à frente, à esquerda ou atrás. Como a visão costuma dominar a localização (efeito ventríloquo), desvios pequenos passam despercebidos, mas desvios de 90° ou mais quebram a cena. Num vídeo não 360°, as fontes fora do quadro (atrás da câmera) só existem no áudio, e é aí que o FOA acrescenta informação que a imagem não tem. Os vídeos originais foram preservados sem alteração para a comparação futura entre H.264/AVC e H.265/HEVC.</p>
+</section>
+
+<section id="metodo">
+<h2>Método, ferramentas e arquivos</h2>
+<ul>
+<li><b>Processamento:</b> scripts em Python (NumPy/SciPy) na pasta <code>scripts/</code> do repositório, que reproduzem as etapas do roteiro de forma verificável. São eles: <code>setup1.py</code> (conversão, mono, M/S e análise L−R), <code>foa_doa.py</code> (mapa de energia pelo vetor intensidade, como o EnergyVisualizer), <code>foa_render.py</code> (rotação yaw e decodificador binaural) e <code>foa_polar.py</code>.</li>
+<li><b>Decodificação binaural:</b> 17 alto-falantes virtuais (anel horizontal de 8, 4 a +40°, 4 a −40° e zênite), decodificador por pseudo-inversa com ponderação max-rE de 1ª ordem, convolvidos com o HRTF do manequim KEMAR (MIT, orelha normal) reamostrado para 48 kHz. As quatro rotações de cada tomada usam o mesmo ganho, para que as comparações de nível sejam válidas.</li>
+<li><b>Vídeo:</b> o MTS original (1440×1080 entrelaçado) foi desentrelaçado e convertido para 1280×720 H.264 só para a página. Os originais ficam preservados sem alteração na <i>release</i> do repositório.</li>
+</ul>
+<table>
+<tr><th>Origem</th><th>Arquivos</th></tr>
+<tr><td>Setup 1</td><td>Gravação original (MP3) · <code>setup1_xy_original.wav</code> · <code>setup1_xy_mono.wav</code> · <code>setup1_xy_ms_largura50.wav</code> · <code>setup1_xy_balanceado.wav</code> (WAV 48 kHz / 24 bits)</td></tr>
+<tr><td>Setups 3+4</td><td>FOA AmbiX original de cada tomada · vídeos originais (<code>00050.MTS</code>, <code>fmm.mp4</code>) · FOA rotacionado 0/90/180/270° · binaurais 0/90/180/270° (WAV 48 kHz / 24 bits)</td></tr>
+<tr><td>Setups 2+5</td><td>Vídeo original <code>00009_2.MTS</code> (áudio não gravado)</td></tr>
+</table>
+</section>
+</main>
+<footer>Lab 6 – Audiovisual Espacial · ESIF001 Multimídia · UFABC · 2026. Áudio para web em MP3 192 kbps; os WAV completos (48 kHz / 24 bits) e os arquivos originais estão na <i>release</i> do repositório no GitHub.</footer>
+
+<script>
+const ROT = {
+  fem: {0:"Giovanna (D) à direita, como no vídeo: coerente.",90:"Cabeça virada 90° para a direita: Giovanna à frente, Guilherme à esquerda.",180:"Giovanna à esquerda, Guilherme atrás: lados trocados em relação ao vídeo.",270:"Giovanna atrás (levemente à direita), Guilherme à direita."},
+  masc:{0:"Murilo (D) à direita, como no vídeo: coerente.",90:"Cabeça virada 90° para a direita: Murilo à frente, Guilherme à esquerda.",180:"Murilo à esquerda, Guilherme atrás: lados trocados em relação ao vídeo.",270:"Murilo atrás (levemente à direita), Guilherme à direita."}
+};
+document.querySelectorAll(".scene").forEach(sc=>{
+  const bar = sc.querySelector(".rot"), take = bar.dataset.scene, video = sc.querySelector("video"), info = sc.querySelector(".rotinfo");
+  const auds = {};
+  [0,90,180,270].forEach(r=>{
+    const a = new Audio(`media/foa_${take}_binaural_rot${String(r).padStart(3,"0")}.mp3`); a.preload="none"; auds[r]=a;
+    const b = document.createElement("button"); b.textContent = r+"°"; b.onclick=()=>select(r); bar.appendChild(b);
+  });
+  let cur = 0;
+  function select(r){
+    const was = auds[cur]; was.pause(); cur = r;
+    bar.querySelectorAll("button").forEach(b=>b.classList.toggle("on", b.textContent===r+"°"));
+    info.textContent = ROT[take][r];
+    if(!video.paused){ auds[cur].currentTime = video.currentTime; auds[cur].play().catch(()=>{}); }
+  }
+  video.addEventListener("play", ()=>{ const a=auds[cur]; a.currentTime=video.currentTime; a.play().catch(()=>{}); });
+  video.addEventListener("pause", ()=>auds[cur].pause());
+  video.addEventListener("seeked", ()=>{ auds[cur].currentTime = video.currentTime; });
+  video.addEventListener("ended", ()=>auds[cur].pause());
+  video.addEventListener("timeupdate", ()=>{ const a=auds[cur]; if(!video.paused && Math.abs(a.currentTime-video.currentTime)>0.12) a.currentTime=video.currentTime; });
+  video.addEventListener("volumechange", ()=>{ if(!video.muted){ video.muted=true; } });
+  select(0);
+});
+</script>
+</body>
+</html>
